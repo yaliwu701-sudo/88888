@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>双指示剂法测定混合碱 · 互动实验</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --c1: #F7D1D7;
+  --c2: #B6C3CF;
+  --c3: #81A7B9;
+  --c4: #6193A8;
+  --c5: #7A9BB1;
+  --c6: #A2B08B;
+  --bg:   #FDFAF7;
+  --bg2:  #F4F0EB;
+  --ink:  #2C2B2B;
+  --ink2: #5A5858;
+  --red:  #C84C5A;
+  --gold: #D4894A;
+  --r:   12px;
+  --r2:  8px;
+  --fs:  'Noto Serif SC', serif;
+  --fn:  'Noto Sans SC', sans-serif;
+  --fm:  'JetBrains Mono', monospace;
+}
+
+/* ===== Reset ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--fn);background:var(--bg);color:var(--ink);
+  line-height:1.65;overflow-x:hidden;
+  background-image:radial-gradient(circle at 1px 1px,rgba(44,43,43,0.06) 1px,transparent 1.6px);
+  background-size:5px 5px;
+}
+
+/* ===== Top Nav ===== */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,250,247,0.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--c2);overflow-x:auto;
+  display:flex;gap:0;-webkit-overflow-scrolling:touch;
+}
+nav a{
+  flex-shrink:0;display:flex;align-items:center;min-height:44px;
+  padding:0 14px;text-decoration:none;white-space:nowrap;
+  font-family:var(--fm);font-size:12px;font-weight:500;
+  color:var(--ink2);letter-spacing:.04em;
+  border-bottom:2px solid transparent;transition:.2s;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+}
+nav a:hover,nav a.active{color:var(--c4);border-bottom-color:var(--c4)}
+
+/* ===== Page ===== */
+main{max-width:960px;margin:0 auto;padding:0 20px 60px}
+
+/* ===== Hero ===== */
+.hero{
+  text-align:center;padding:48px 24px 36px;margin-top:24px;
+  background:linear-gradient(175deg,var(--bg) 0%,var(--bg2) 40%,var(--c1) 100%);
+  border-radius:var(--r);border:1px solid rgba(0,0,0,.04);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;top:-30%;right:-8%;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(129,167,185,.15) 0%,transparent 70%);
+}
+.hero h1{font-family:var(--fs);font-size:36px;font-weight:700;position:relative;z-index:1}
+.hero p{font-family:var(--fm);font-size:13px;color:var(--c4);letter-spacing:.08em;margin-top:10px;position:relative;z-index:1}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.badge{display:inline-block;padding:5px 14px;font-family:var(--fm);font-size:11px;font-weight:500;letter-spacing:.05em;border-radius:99px}
+.b1{background:var(--c1);color:#8B3A4A}
+.b2{background:var(--c2);color:#3A5568}
+.b3{background:var(--c6);color:#4A5A38}
+
+/* ===== Section ===== */
+.sec{margin-top:36px;padding:32px 36px;background:var(--bg);border-radius:var(--r);border:1px solid rgba(0,0,0,.04)}
+.sec-hd{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--c1);margin-bottom:20px}
+.sec-num{font-family:var(--fm);font-size:12px;color:var(--c4);letter-spacing:.06em}
+.sec-title{font-family:var(--fs);font-size:26px;font-weight:600}
+.sec h3{font-family:var(--fs);font-size:18px;font-weight:600;margin:20px 0 10px;color:var(--c4)}
+.sec h4{font-family:var(--fs);font-size:15px;font-weight:600;margin:12px 0 6px}
+
+/* ===== Cards ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.card{padding:18px 20px;border:1.5px solid var(--c2);border-radius:var(--r2);background:var(--bg);transition:.2s}
+.card:hover{border-color:var(--c4)}
+.card h4{font-family:var(--fs);font-size:16px;font-weight:600;color:var(--c4);margin-bottom:6px}
+.card p{font-size:14px;color:var(--ink2);line-height:1.6}
+
+/* ===== Tabs ===== */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:480px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}}
+.tab{padding:8px 16px;font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.03em;border:1.5px solid var(--c2);background:var(--bg);color:var(--ink2);border-radius:var(--r2);cursor:pointer;transition:.2s;white-space:nowrap;flex-shrink:0;-webkit-tap-highlight-color:transparent;min-height:40px}
+.tab:hover,.tab.on{background:var(--c4);color:#fff;border-color:var(--c4)}
+.tc{display:none}
+.tc.on{display:block}
+
+/* ===== Steps ===== */
+.steps{margin-top:8px}
+.step{display:flex;gap:12px;padding:12px 14px;border-left:3px solid var(--c2);margin-bottom:6px;border-radius:0 var(--r2) var(--r2) 0;background:var(--bg2);cursor:pointer;transition:.2s}
+.step:hover,.step.on{border-left-color:var(--c4);background:var(--bg)}
+.step-num{font-family:var(--fm);font-size:11px;font-weight:600;color:var(--c4);min-width:28px;padding-top:2px}
+.step-body h5{font-family:var(--fs);font-size:15px;font-weight:600;margin-bottom:2px}
+.step-body .detail{display:none;font-size:13px;color:var(--ink2);line-height:1.6;margin-top:4px}
+.step.on .step-body .detail{display:block}
+
+/* ===== Highlight Box ===== */
+.hl{padding:12px 16px;margin:12px 0;border-radius:0 var(--r2) var(--r2) 0;font-size:13px;line-height:1.7}
+.hl.info{background:rgba(247,209,215,.25);border-left:4px solid var(--c1)}
+.hl.warn{background:rgba(200,76,90,.08);border-left:4px solid var(--red)}
+.hl.tip{background:rgba(162,176,139,.12);border-left:4px solid var(--c6)}
+
+/* ===== Reactions ===== */
+.rxn{font-family:var(--fm);font-size:13px;text-align:center;padding:8px 14px;background:var(--bg2);border-radius:var(--r2);margin:6px 0;color:var(--ink2);overflow-x:auto}
+
+/* ===== Tables ===== */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.tbl th{font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--c4);text-align:left;padding:10px 12px;border-bottom:2px solid var(--c4);background:var(--bg2)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--c2);font-size:13px}
+.tbl tr:hover td{background:rgba(247,209,215,.1)}
+
+/* ===== Five Cases Grid ===== */
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.case{
+  padding:16px 18px;border:2px solid var(--c2);border-radius:var(--r2);
+  cursor:pointer;transition:.2s;background:var(--bg);-webkit-tap-highlight-color:transparent
+}
+.case:hover,.case.sel{border-color:var(--c4);transform:translateY(-2px)}
+.case:active{transform:scale(.98)}
+.case.sel{background:rgba(97,147,168,.04)}
+.case-num{font-family:var(--fm);font-size:11px;font-weight:600;color:var(--c4);letter-spacing:.05em;margin-bottom:4px}
+.case h4{font-family:var(--fs);font-size:16px;font-weight:600;margin-bottom:2px}
+.case .cond{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.case-bars{display:flex;align-items:flex-end;gap:8px;height:60px;margin:8px 0}
+.case-bar{width:36px;border-radius:4px 4px 0 0;transition:height .5s}
+.cb1{background:var(--c1)}.cb2{background:var(--c4)}
+.case-fml{font-family:var(--fm);font-size:11px;color:var(--ink2);background:var(--bg2);padding:8px 10px;border-radius:var(--r2);line-height:1.7;margin-top:8px}
+
+/* ===== Flowchart ===== */
+.flow{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0}
+.fn{padding:10px 20px;font-family:var(--fs);font-size:15px;font-weight:500;border:2px solid var(--c2);border-radius:var(--r2);background:var(--bg);text-align:center}
+.fn.dec{border-radius:50px;border-color:var(--c4);background:rgba(97,147,168,.04)}
+.fn.res{border-color:var(--c6);background:rgba(162,176,139,.06)}
+.fa{font-size:20px;color:var(--c4)}
+.fbranch{display:flex;gap:24px;align-items:flex-start}
+.fcol{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:170px}
+.flbl{font-family:var(--fm);font-size:10px;color:var(--c4);letter-spacing:.04em;text-align:center}
+
+/* ===== Simulator ===== */
+.sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+@media(max-width:700px){.sim-layout{grid-template-columns:1fr}}
+.sim-viz{text-align:center}
+.bur-wrap{display:flex;align-items:center;justify-content:center;gap:28px;padding:10px}
+@media(max-width:480px){.bur-wrap{gap:12px}}
+.bur{position:relative;width:52px;height:300px;background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(182,195,207,.3) 100%);border:2.5px solid var(--c2);border-radius:8px 8px 4px 4px);overflow:hidden}
+.bur-liq{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(129,167,185,.5) 0%,rgba(97,147,168,.65) 100%);transition:height .6s}
+.bur-tick{position:absolute;left:-28px;font-family:var(--fm);font-size:10px;color:var(--ink2)}
+.bur-label{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:10px;color:var(--ink2);white-space:nowrap}
+.flask{position:relative}
+.flask-body{width:110px;height:110px;border-radius:10px 10px 50% 50%;border:2.5px solid var(--c2);transition:background .45s}
+@media(max-width:480px){.bur{width:38px;height:190px}.flask-body{width:72px;height:72px}}
+.fe-label{font-family:var(--fm);font-size:11px;color:var(--ink2);margin-top:6px}
+
+@keyframes drip{0%{transform:translateY(0);opacity:1}70%{transform:translateY(22px);opacity:.7}100%{transform:translateY(32px);opacity:0}}
+.drop{position:absolute;width:6px;height:6px;background:var(--c4);border-radius:50%;top:0;left:50%;transform:translateX(-50%);animation:drip 1s ease-in infinite}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;padding:10px 18px;font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.04em;border:1.5px solid var(--c4);background:var(--bg);color:var(--c4);border-radius:var(--r2);cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent;user-select:none;min-height:44px;touch-action:manipulation}
+.btn:hover{background:rgba(97,147,168,.08)}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--c4);color:#fff}
+.btn.go:hover{background:#4a7d94}
+.btn.sm{padding:6px 12px;font-size:10px;min-height:34px}
+
+/* ===== Volume Display ===== */
+.vols{display:flex;gap:12px;margin-top:8px}
+.vol{text-align:center;padding:8px 12px;background:var(--bg);border-radius:var(--r2);border:1.5px solid var(--c2)}
+.vol .lbl{font-family:var(--fm);font-size:10px;color:var(--ink2);letter-spacing:.04em}
+.vol .val{font-family:var(--fs);font-size:22px;font-weight:600;color:var(--c4)}
+
+/* ===== Readout ===== */
+.readout{font-family:var(--fm);font-size:12px;background:var(--bg2);padding:12px 16px;border-radius:var(--r2);line-height:1.8}
+
+/* ===== Result Panel ===== */
+.result{display:none;margin-top:12px;padding:14px 16px;background:rgba(162,176,139,.08);border-radius:var(--r2);border:1.5px solid var(--c6)}
+.result.show{display:block}
+
+/* ===== Detail Panel ===== */
+.detail-panel{display:none;margin-top:20px;padding:20px 24px;background:rgba(97,147,168,.04);border:1.5px solid var(--c4);border-radius:var(--r2)}
+.detail-panel.show{display:block}
+
+/* ===== Color Swatch ===== */
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+
+/* ===== Footer ===== */
+footer{text-align:center;padding:28px;font-family:var(--fm);font-size:11px;color:var(--ink2);letter-spacing:.04em;opacity:.5}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .sec{padding:20px 16px;margin-top:24px}
+  .sec-title{font-size:20px}
+  .hero h1{font-size:26px}
+  .hero{padding:32px 16px 24px}
+  .cards{grid-template-columns:1fr}
+  .case-grid{grid-template-columns:1fr}
+  .fbranch{flex-direction:column;align-items:center;gap:12px}
+  .fcol{max-width:100%}
+  .sim-layout{grid-template-columns:1fr}
+  .bur{width:42px;height:230px}
+  .bur-tick{left:-24px;font-size:9px}
+  .flask-body{width:90px;height:90px}
+  .vol .val{font-size:17px}
+  .btn{padding:8px 14px;font-size:11px}
+}
+@media(max-width:480px){
+  nav a{font-size:10px;padding:0 8px}
+  .sec{padding:14px 10px;margin-top:16px}
+  .sec-title{font-size:17px}
+  .sec-hd{padding-bottom:10px;margin-bottom:14px}
+  .hero h1{font-size:20px}
+  .hero p{font-size:10px}
+  .bur{width:34px;height:160px}
+  .bur-tick{left:-20px;font-size:8px}
+  .bur-label{font-size:8px;bottom:-20px}
+  .flask-body{width:62px;height:62px}
+  .fe-label{font-size:9px}
+  .vol{padding:5px 8px}
+  .vol .lbl{font-size:8px}
+  .vol .val{font-size:14px}
+  .btn{padding:6px 10px;font-size:10px;min-height:36px}
+  .tab{padding:5px 10px;font-size:10px;min-height:34px}
+  .case{padding:12px 14px}
+  .case h4{font-size:14px}
+  .fn{padding:8px 14px;font-size:13px}
+  .rxn{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <a href="#s1">§1 原理</a>
+  <a href="#s2">§2 仪器试剂</a>
+  <a href="#s3">§3 滴定管</a>
+  <a href="#s4">§4 移液管</a>
+  <a href="#s5">§5 滴定过程</a>
+  <a href="#s6">§6 五种情况</a>
+  <a href="#s7">§7 互动模拟</a>
+  <a href="#s8">§8 判定流程</a>
+  <a href="#s9">§9 计算报告</a>
+</nav>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <h1>双指示剂法测定混合碱</h1>
+  <p>DOUBLE-INDICATOR TITRATION · MIXED ALKALI ANALYSIS</p>
+  <div class="badges">
+    <span class="badge b1">酚酞 pH 8.0→9.6</span>
+    <span class="badge b2">甲基橙 pH 3.1→4.4</span>
+    <span class="badge b3">HCl 标准溶液滴定</span>
+  </div>
+</header>
+
+<!-- ===== §1 原理 ===== -->
+<section class="sec" id="s1">
+  <div class="sec-hd"><span class="sec-num">§1</span><h2 class="sec-title">实验原理</h2></div>
+  <p style="font-size:14px;line-height:1.8;">
+    混合碱指<strong>NaOH</strong>、<strong>Na₂CO₃</strong>、<strong>NaHCO₃</strong>中两种或三种的混合物。
+    因 NaOH + NaHCO₃ → Na₂CO₃ + H₂O，两者不能共存，实际只有<strong>五种</strong>可能组合。
+  </p>
+  <div class="hl info">
+    <strong>核心思想：</strong>利用酚酞和甲基橙在不同 pH 范围的变色，用 HCl 标准溶液分步滴定。
+    比较两段消耗的 HCl 体积（<strong>V₁</strong> = 酚酞段，<strong>V₂</strong> = 甲基橙段<em>额外</em>消耗），
+    推断混合碱组成并计算各组分含量。
+  </div>
+  <h3>滴定反应方程式</h3>
+  <div class="rxn">NaOH + HCl → NaCl + H₂O</div>
+  <div class="rxn">Na₂CO₃ + HCl → NaHCO₃ + NaCl &nbsp;&nbsp;<span style="color:var(--red)">← 酚酞终点 (pH≈8)</span></div>
+  <div class="rxn">NaHCO₃ + HCl → NaCl + H₂O + CO₂↑ &nbsp;&nbsp;<span style="color:var(--c4)">← 甲基橙终点 (pH≈4)</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+    <div style="background:rgba(247,209,215,.2);padding:14px;border-radius:8px;font-size:13px">
+      <span class="sw" style="background:var(--c1)"></span><strong>酚酞指示剂</strong><br>
+      变色范围 pH 8.0~9.6<br>碱→<span style="color:var(--red)">红</span> | 酸→<span style="color:#888">无色</span><br>滴定至红色恰好消失
+    </div>
+    <div style="background:rgba(182,195,207,.2);padding:14px;border-radius:8px;font-size:13px">
+      <span class="sw" style="background:var(--c4)"></span><strong>甲基橙指示剂</strong><br>
+      变色范围 pH 3.1~4.4<br>碱→<span style="color:var(--gold)">黄</span> | 酸→<span style="color:var(--gold)">橙</span><br>滴定至黄色恰好变橙
+    </div>
+  </div>
+</section>
+
+<!-- ===== §2 仪器与试剂 ===== -->
+<section class="sec" id="s2">
+  <div class="sec-hd"><span class="sec-num">§2</span><h2 class="sec-title">仪器与试剂</h2></div>
+  <div class="cards">
+    <div class="card"><h4>🧪 主要仪器</h4><p>酸式滴定管(50mL)、移液管(25mL)、锥形瓶(250mL)、洗耳球、铁架台、滴定管夹、烧杯、量筒、洗瓶</p></div>
+    <div class="card"><h4>⚗️ 试剂药品</h4><p>HCl标准溶液(~0.1mol/L)、混合碱待测试样、酚酞指示剂(0.2%乙醇溶液)、甲基橙指示剂(0.1%水溶液)、蒸馏水</p></div>
+    <div class="card"><h4>📐 数据记录</h4><p>c(HCl) = ______ mol/L<br>移液管体积 = 25.00 mL<br>平行测定 3 次取平均值</p></div>
+  </div>
+</section>
+
+<!-- ===== §3 滴定管操作 ===== -->
+<section class="sec" id="s3">
+  <div class="sec-hd"><span class="sec-num">§3</span><h2 class="sec-title">酸式滴定管操作详解</h2></div>
+  <div class="tabs" id="btabs">
+    <button class="tab on" data-t="b1">🔍 检漏</button>
+    <button class="tab" data-t="b2">🧼 洗涤</button>
+    <button class="tab" data-t="b3">💧 润洗</button>
+    <button class="tab" data-t="b4">🧪 装液</button>
+    <button class="tab" data-t="b5">🫧 排气泡</button>
+    <button class="tab" data-t="b6">📏 调零</button>
+  </div>
+
+  <div class="tc on" id="b1">
+    <h4>第一步：检漏</h4>
+    <div class="hl info"><strong>目的：</strong>确保滴定管活塞不漏水，避免体积读数不准。</div>
+    <div class="steps">
+      <div class="step on"><span class="step-num">01</span><div class="step-body"><h5>关闭活塞，注入自来水至满刻度</h5><p class="detail">将活塞<strong>顺时针拧紧</strong>但不死拧，注入自来水至"0"刻度以上。</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-body"><h5>垂直夹在滴定管架上，静置 2 分钟</h5><p class="detail">擦干外壁，垂直夹好。观察管尖是否滴水、活塞缝隙是否渗水。</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-body"><h5>判断是否合格</h5><p class="detail">2分钟内液面下降超过0.1mL → <strong>漏液</strong>，需重新涂凡士林。液面几乎不变 → ✅ 合格。</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-body"><h5>若漏液：涂凡士林</h5><p class="detail">取下活塞擦干，在活塞大头和小头各涂<strong>薄薄一圈</strong>凡士林（不堵中间孔），装回旋转至透明均匀无条纹。</p></div></div>
+    </div>
+  </div>
+  <div class="tc" id="b2"><h4>第二步：洗涤</h4><p style="font-size:13px;line-height:1.8">检漏合格后用自来水冲洗。若管壁挂水珠→有油污→铬酸洗液浸泡。最后用自来水冲至<strong>不挂水珠</strong>，蒸馏水淋洗3次。</p></div>
+  <div class="tc" id="b3">
+    <h4>第三步：润洗（关键！）</h4>
+    <div class="hl warn"><strong>⚠️ 为什么润洗？</strong>蒸馏水洗后管内壁残留水珠会稀释待装标准溶液，导致浓度改变、结果不准。</div>
+    <div class="steps">
+      <div class="step on"><span class="step-num">01</span><div class="step-body"><h5>倒入约 5~8mL HCl 标准溶液</h5><p class="detail">从干净干燥小烧杯中取约5~8mL HCl标准溶液注入滴定管。</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-body"><h5>平持旋转润湿全部内壁</h5><p class="detail">两手平持滴定管，边<strong>旋转</strong>边<strong>倾斜</strong>，使溶液润湿每一处内壁（包括刻度线以上和管尖）。</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-body"><h5>从管尖放出废液</h5><p class="detail">打开活塞让润洗液从管尖流出（让液体也流过管尖），<strong>不要从管口倒出</strong>。</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-body"><h5>重复润洗 3 次</h5><p class="detail">三次润洗后，管内壁上残留的是标准溶液而不再是水。</p></div></div>
+    </div>
+  </div>
+  <div class="tc" id="b4"><h4>第四步：装液</h4><p style="font-size:13px;line-height:1.8">润洗毕，直接将HCl标准溶液注入至<strong>略高于"0"刻度线</strong>（高约2~3cm）。<br><strong>必须从试剂瓶或干净烧杯直接注入</strong>，不得经过漏斗等器具。</p></div>
+  <div class="tc" id="b5">
+    <h4>第五步：排气泡</h4>
+    <p style="font-size:13px;line-height:1.8">管尖有气泡会导致体积读数偏大。</p>
+    <div class="hl tip"><strong>酸式滴定管排气泡：</strong>滴定管略倾斜约30°，快速打开活塞，利用液流冲力带出气泡。重复2~3次至管尖无气泡。<br><br><strong>碱式滴定管排气泡：</strong>橡皮管向上弯曲约45°，捏挤玻璃珠附近，溶液喷出时带出气泡。</div>
+  </div>
+  <div class="tc" id="b6">
+    <h4>第六步：调零</h4>
+    <p style="font-size:13px;line-height:1.8">慢慢打开活塞放出多余溶液，使<strong>弯月面最低点与"0"刻度线相切</strong>。静置30秒后确认。</p>
+    <div class="hl info"><strong>读数规则：</strong>① 视线与弯月面最低点水平 ② 精确到 <strong>0.01mL</strong>（估读一位）③ 深色溶液读最高点 ④ 每次读数前静置约30秒</div>
+  </div>
+</section>
+
+<!-- ===== §4 移液管操作 ===== -->
+<section class="sec" id="s4">
+  <div class="sec-hd"><span class="sec-num">§4</span><h2 class="sec-title">移液管操作详解</h2></div>
+  <div class="tabs" id="ptabs">
+    <button class="tab on" data-t="p1">🧼 洗涤润洗</button>
+    <button class="tab" data-t="p2">⬆️ 吸取</button>
+    <button class="tab" data-t="p3">📏 调液面</button>
+    <button class="tab" data-t="p4">⬇️ 放出</button>
+    <button class="tab" data-t="p5">⏱️ 停留15秒</button>
+  </div>
+  <div class="tc on" id="p1">
+    <h4>洗涤与润洗</h4>
+    <p style="font-size:13px;line-height:1.8">自来水冲洗→蒸馏水淋洗3次→用<strong>待吸试液润洗3次</strong>（每次2~3mL），水平旋转润湿全部内壁后从管尖放出废液。</p>
+    <div class="hl warn"><strong>⚠️ 注意：</strong>移液管用试液润洗，但<strong>锥形瓶不能用试液润洗</strong>（否则多加了一份溶质）。</div>
+  </div>
+  <div class="tc" id="p2"><h4>吸取试液</h4><p style="font-size:13px;line-height:1.8">移液管插入液面下1~2cm→洗耳球吸取至<strong>刻度线上方2~3cm</strong>→迅速用干燥食指指腹堵住管口。</p></div>
+  <div class="tc" id="p3"><h4>调节液面至刻度线</h4><p style="font-size:13px;line-height:1.8">提出液面，滤纸擦干外壁。垂直持管，管尖靠烧杯内壁，微微松食指使液体缓慢流出，至<strong>弯月面最低点与刻度线相切</strong>。</p></div>
+  <div class="tc" id="p4"><h4>放出液体至锥形瓶</h4><p style="font-size:13px;line-height:1.8">移液管<strong>保持垂直</strong>，管尖紧靠锥形瓶内壁（不可悬空）。松食指让液体<strong>自然流出</strong>（不吹、不挤压）。</p></div>
+  <div class="tc" id="p5">
+    <h4>停留 15 秒</h4>
+    <p style="font-size:13px;line-height:1.8">液体流完后管尖仍靠瓶壁，<strong>停留约15秒</strong>。管尖残留少量液体——这是标定时已考虑的"残留量"，<strong style="color:var(--red)">不可吹出！</strong></p>
+    <div class="hl warn"><strong>⚠️ 常见错误：</strong>将管尖最后一滴吹入锥形瓶→体积偏大→结果偏高。<br>标有"A"或"Ex"的移液管，末端残留液体不可吹出（标"吹"字的才可吹）。</div>
+  </div>
+</section>
+
+<!-- ===== §5 滴定过程 ===== -->
+<section class="sec" id="s5">
+  <div class="sec-hd"><span class="sec-num">§5</span><h2 class="sec-title">滴定过程详解</h2></div>
+  <div class="hl info"><strong>前提：</strong>已用25.00mL移液管准确移取混合碱试液于250mL锥形瓶，加2~3滴酚酞，摇匀。滴定管已装好HCl标准溶液并调零。</div>
+  <div class="tabs" id="ttabs">
+    <button class="tab on" data-t="t1">🔴 酚酞段</button>
+    <button class="tab" data-t="t2">💡 试探技巧</button>
+    <button class="tab" data-t="t3">🟠 甲基橙段</button>
+    <button class="tab" data-t="t4">🎯 终点判断</button>
+  </div>
+
+  <div class="tc on" id="t1">
+    <h4>第一阶段：酚酞指示剂滴定</h4>
+    <p style="font-size:13px;line-height:1.8">混合碱 + 酚酞 → <span style="color:var(--red)"><strong>红色</strong></span>（若纯NaHCO₃则为无色）。用HCl滴定至红色<strong>恰好消失</strong>→<strong>第一终点</strong>。</p>
+    <div class="steps">
+      <div class="step on"><span class="step-num">01</span><div class="step-body"><h5>初滴：快速滴定</h5><p class="detail">左手控活塞，右手摇锥形瓶。开始约每秒3~4滴，观察红色是否变浅。</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-body"><h5>慢滴：红色明显变浅后</h5><p class="detail">改为<strong>逐滴加入</strong>，每加一滴充分摇匀。</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-body"><h5>半滴操作：极浅粉色时</h5><p class="detail">微微开活塞使<strong>半滴</strong>悬于管尖，用洗瓶冲洗瓶壁将半滴冲入溶液，摇匀。</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-body"><h5>终点：红色恰好消失</h5><p class="detail">浅粉色恰好变为<strong>无色</strong>时停止。静置30秒确认不恢复。读数→<strong>V₁</strong>。</p></div></div>
+    </div>
+  </div>
+
+  <div class="tc" id="t2">
+    <h4>关键技巧：如何判断"消耗体积为零"</h4>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>加入酚酞后的现象</th><th>意味着</th><th>操作策略</th></tr></thead>
+      <tbody>
+        <tr><td>溶液呈<strong>深红色</strong></td><td>含较多NaOH或Na₂CO₃</td><td>正常滴定，V₁将较大</td></tr>
+        <tr><td>溶液呈<strong>浅粉色</strong></td><td>含少量NaOH或Na₂CO₃</td><td>小心慢滴，V₁较小</td></tr>
+        <tr><td><strong>加入酚酞后无色</strong></td><td>可能为纯NaHCO₃，V₁≈0</td><td>试探性加半滴，不变色→V₁=0</td></tr>
+        <tr><td>加<strong>1滴</strong> HCl即无色</td><td>V₁≈0（极微量碱）</td><td>记录V₁≈0.04mL，可视为0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="hl tip"><strong>试探法核心逻辑：</strong><br>① 加酚酞→<strong>无色</strong> → pH&lt;8.0 → <strong>V₁=0</strong>，直接进入甲基橙段<br>② 加酚酞→<strong>红色</strong>，加1滴HCl即无色 → <strong>V₁≈0</strong><br>③ 加酚酞→<strong>红色</strong>，需多滴HCl才变无色 → <strong>V₁&gt;0</strong>，正常完成酚酞段</div>
+  </div>
+
+  <div class="tc" id="t3">
+    <h4>第二阶段：甲基橙指示剂滴定</h4>
+    <p style="font-size:13px;line-height:1.8">酚酞终点后（或确认V₁=0后），加<strong>2~3滴甲基橙</strong>，溶液呈<span style="color:var(--gold)"><strong>黄色</strong></span>。继续用HCl滴定至黄色恰好变<strong>橙色</strong>。<strong>不需重新调零</strong>——从当前液面继续读数。</p>
+    <div class="steps">
+      <div class="step on"><span class="step-num">01</span><div class="step-body"><h5>加甲基橙→黄色</h5><p class="detail">此时溶液中的NaHCO₃（原有的+Na₂CO₃第一步转化来的）与HCl反应生成CO₂。</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-body"><h5>黄色变浅→减速</h5><p class="detail">接近终点时<strong>剧烈摇动</strong>排出CO₂（CO₂溶于水使溶液偏酸，造成假终点）。</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-body"><h5>半滴操作</h5><p class="detail">浅黄时用半滴技术，剧烈摇动30秒以上再观察颜色。</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-body"><h5>终点：恰好变橙色</h5><p class="detail">黄色恰好变<strong>橙色</strong>（不变红——变红则过量）。读数→<strong>V₂</strong>（酚酞终点到甲基橙终点<em>额外</em>消耗的体积）。</p></div></div>
+    </div>
+  </div>
+
+  <div class="tc" id="t4">
+    <h4>终点判断要点总结</h4>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>判断项</th><th>酚酞终点</th><th>甲基橙终点</th></tr></thead>
+      <tbody>
+        <tr><td>颜色变化</td><td>红→无色</td><td>黄→橙</td></tr>
+        <tr><td>过量现象</td><td>已无色，无法更无色</td><td>变红→过量！</td></tr>
+        <tr><td>振荡要求</td><td>正常摇动</td><td><strong>需剧烈摇动排CO₂</strong></td></tr>
+        <tr><td>半滴操作</td><td>接近终点时用</td><td>接近终点时用</td></tr>
+        <tr><td>终点确认</td><td>静置30s不恢复红</td><td>摇动30s橙色不褪</td></tr>
+      </tbody>
+    </table></div>
+    <div class="hl warn"><strong>⚠️ CO₂干扰：</strong>甲基橙段反应产生CO₂→H₂CO₃→溶液偏酸→提前变色（假终点）→V₂偏小。<strong>接近终点时剧烈摇动30秒以上</strong>排出CO₂再观察。若橙色褪回黄色→未到终点，继续滴加。</div>
+  </div>
+</section>
+
+<!-- ===== §6 五种情况 ===== -->
+<section class="sec" id="s6">
+  <div class="sec-hd"><span class="sec-num">§6</span><h2 class="sec-title">五种情况 · 现象、判定与计算</h2></div>
+  <p style="font-size:13px;line-height:1.8">点击卡片查看详细分析。V₁=酚酞段体积，V₂=甲基橙段<em>额外</em>体积，c=HCl浓度(mol/L)，m=试样质量(g)。</p>
+  <div class="case-grid">
+    <!-- Case 1: Pure NaOH -->
+    <div class="case" onclick="pickCase(0)" id="case0">
+      <div class="case-num">情况一</div><h4>纯 NaOH</h4>
+      <div class="cond">V₁ &gt; 0，V₂ = 0</div>
+      <div class="case-bars"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₁</span><div class="case-bar cb1" style="height:48px"></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₂</span><div class="case-bar cb2" style="height:0"></div></div><span style="font-size:28px;color:var(--c4);margin-left:8px">V₁≫V₂</span></div>
+      <div class="case-fml">n(NaOH)=c·V₁×10⁻³ mol<br>m(NaOH)=n×40.00×(V瓶/V移) g</div>
+    </div>
+    <!-- Case 2: Pure Na2CO3 -->
+    <div class="case" onclick="pickCase(1)" id="case1">
+      <div class="case-num">情况二</div><h4>纯 Na₂CO₃</h4>
+      <div class="cond">V₁ = V₂ &gt; 0</div>
+      <div class="case-bars"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₁</span><div class="case-bar cb1" style="height:45px"></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₂</span><div class="case-bar cb2" style="height:45px"></div></div><span style="font-size:28px;color:var(--c4);margin-left:8px">V₁=V₂</span></div>
+      <div class="case-fml">n(Na₂CO₃)=c·V₁×10⁻³ mol<br>m(Na₂CO₃)=n×106.0×(V瓶/V移) g</div>
+    </div>
+    <!-- Case 3: Pure NaHCO3 -->
+    <div class="case" onclick="pickCase(2)" id="case2">
+      <div class="case-num">情况三</div><h4>纯 NaHCO₃</h4>
+      <div class="cond">V₁ = 0，V₂ &gt; 0</div>
+      <div class="case-bars"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₁</span><div class="case-bar cb1" style="height:0"></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₂</span><div class="case-bar cb2" style="height:52px"></div></div><span style="font-size:28px;color:var(--c4);margin-left:8px">V₂≫V₁</span></div>
+      <div class="case-fml">n(NaHCO₃)=c·V₂×10⁻³ mol<br>m(NaHCO₃)=n×84.01×(V瓶/V移) g</div>
+    </div>
+    <!-- Case 4: NaOH + Na2CO3 -->
+    <div class="case sel" onclick="pickCase(3)" id="case3">
+      <div class="case-num">情况四</div><h4>NaOH + Na₂CO₃</h4>
+      <div class="cond">V₁ &gt; V₂ &gt; 0</div>
+      <div class="case-bars"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₁</span><div class="case-bar cb1" style="height:55px"></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₂</span><div class="case-bar cb2" style="height:22px"></div></div><span style="font-size:28px;color:var(--c4);margin-left:8px">V₁&gt;V₂</span></div>
+      <div class="case-fml">n(NaOH)=c·(V₁−V₂)×10⁻³<br>n(Na₂CO₃)=c·V₂×10⁻³</div>
+    </div>
+    <!-- Case 5: Na2CO3 + NaHCO3 -->
+    <div class="case" onclick="pickCase(4)" id="case4">
+      <div class="case-num">情况五</div><h4>Na₂CO₃ + NaHCO₃</h4>
+      <div class="cond">V₂ &gt; V₁ &gt; 0</div>
+      <div class="case-bars"><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₁</span><div class="case-bar cb1" style="height:22px"></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:9px;font-family:var(--fm);color:var(--ink2)">V₂</span><div class="case-bar cb2" style="height:55px"></div></div><span style="font-size:28px;color:var(--c4);margin-left:8px">V₂&gt;V₁</span></div>
+      <div class="case-fml">n(Na₂CO₃)=c·V₁×10⁻³<br>n(NaHCO₃)=c·(V₂−V₁)×10⁻³</div>
+    </div>
+  </div>
+  <!-- Detail panel -->
+  <div class="detail-panel show" id="caseDetail">
+    <h4 style="font-family:var(--fs);font-size:17px;font-weight:600;color:var(--c4);margin-bottom:10px" id="cdTitle">情况四：NaOH + Na₂CO₃ — 详细分析</h4>
+    <div id="cdBody">
+      <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<span style="color:var(--red)">深红色</span>（NaOH和Na₂CO₃均使酚酞变红）。滴至无色：NaOH完全中和+Na₂CO₃→NaHCO₃。记录V₁。加甲基橙→黄色，继续滴至橙色：NaHCO₃→CO₂。记录V₂。</p>
+      <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₁ &gt; V₂ &gt; 0</p>
+      <p style="font-size:13px;line-height:1.8"><strong>关键理解：</strong>V₁中和了<em>全部NaOH</em>+<em>Na₂CO₃第一步</em>（→HCO₃⁻）。V₂仅中和Na₂CO₃转化来的HCO₃⁻。<strong>∴ V₁−V₂对应NaOH，V₂对应Na₂CO₃。</strong></p>
+      <div class="rxn">n(NaOH)=c(HCl)×(V₁−V₂)×10⁻³ mol</div>
+      <div class="rxn">n(Na₂CO₃)=c(HCl)×V₂×10⁻³ mol</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== §7 互动模拟 ===== -->
+<section class="sec" id="s7">
+  <div class="sec-hd"><span class="sec-num">§7</span><h2 class="sec-title">互动滴定模拟器</h2></div>
+  <p style="font-size:13px;line-height:1.8">选择混合碱组合，模拟完整双指示剂滴定。观察颜色变化和体积消耗。</p>
+  <div style="margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <label style="font-family:var(--fm);font-size:11px;letter-spacing:.03em">试样：</label>
+    <select id="sampleSel" style="font-family:var(--fn);font-size:13px;padding:6px 10px;border:1.5px solid var(--c2);border-radius:6px;background:var(--bg);min-height:40px">
+      <option value="naoh+na2co3">NaOH + Na₂CO₃ 混合碱</option>
+      <option value="na2co3+nahco3">Na₂CO₃ + NaHCO₃ 混合碱</option>
+      <option value="naoh">纯 NaOH</option>
+      <option value="na2co3">纯 Na₂CO₃</option>
+      <option value="nahco3">纯 NaHCO₃</option>
+    </select>
+    <button class="btn sm go" onclick="simReset()">重置</button>
+  </div>
+
+  <div class="sim-layout">
+    <!-- visual -->
+    <div class="sim-viz">
+      <div class="bur-wrap">
+        <div class="bur" id="bur">
+          <div class="bur-liq" id="burLiq" style="height:100%"></div>
+          <div class="bur-tick" style="top:0%">0</div><div class="bur-tick" style="top:20%">10</div><div class="bur-tick" style="top:40%">20</div><div class="bur-tick" style="top:60%">30</div><div class="bur-tick" style="top:80%">40</div><div class="bur-tick" style="top:100%">50</div>
+          <div class="bur-label">HCl 标准溶液</div>
+        </div>
+        <div>
+          <div id="dropZone" style="position:relative;height:36px;width:24px"></div>
+          <div class="flask"><div class="flask-body" id="flask" style="background:linear-gradient(180deg,rgba(247,209,215,.55),rgba(232,180,188,.65))"></div></div>
+          <div class="fe-label" id="flaskLbl">混合碱 + 指示剂</div>
+        </div>
+      </div>
+    </div>
+    <!-- controls -->
+    <div>
+      <div class="readout" id="readout"><strong id="phase">阶段一：酚酞指示剂</strong><br><span id="indicator" style="font-size:11px">指示剂：酚酞 | 颜色：红色</span></div>
+      <div class="vols">
+        <div class="vol"><div class="lbl">V₁ (酚酞/mL)</div><div class="val" id="v1">0.00</div></div>
+        <div class="vol"><div class="lbl">V₂ (甲基橙/mL)</div><div class="val" id="v2">0.00</div></div>
+        <div class="vol"><div class="lbl">总消耗/mL</div><div class="val" id="vt">0.00</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn sm" id="btnHalf" onclick="add('half')">➕ 半滴 (0.02)</button>
+        <button class="btn sm" id="btnOne" onclick="add('one')">➕ 1滴 (0.04)</button>
+        <button class="btn sm" id="btnFast" onclick="add('fast')">⏩ 快速 (0.5)</button>
+        <button class="btn sm go" id="btnNext" onclick="nextPhase()" style="display:none">▶ 进入甲基橙段</button>
+      </div>
+      <p id="hint" style="font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.5">💡 点击「➕ 1滴」开始滴定，观察锥形瓶颜色变化。</p>
+      <div class="result" id="result"><strong style="color:var(--c6)">📋 判定结果</strong><div id="resultText" style="font-size:12px;margin-top:6px;line-height:1.7"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== §8 判定流程 ===== -->
+<section class="sec" id="s8">
+  <div class="sec-hd"><span class="sec-num">§8</span><h2 class="sec-title">判定流程图</h2></div>
+  <div class="flow">
+    <div class="fn" style="border-color:var(--c4);font-weight:600">获得 V₁ 和 V₂</div><div class="fa">↓</div>
+    <div class="fn dec">比较 V₁ 与 V₂ 的大小关系</div><div class="fa">↓</div>
+    <div class="fbranch">
+      <div class="fcol"><div class="flbl">V₁&gt;0,V₂=0</div><div class="fa">↓</div><div class="fn res">纯 NaOH</div><div class="fn res" style="font-size:11px">n=c·V₁</div></div>
+      <div class="fcol"><div class="flbl">V₁=V₂&gt;0</div><div class="fa">↓</div><div class="fn res">纯 Na₂CO₃</div><div class="fn res" style="font-size:11px">n=c·V₁</div></div>
+      <div class="fcol"><div class="flbl">V₁=0,V₂&gt;0</div><div class="fa">↓</div><div class="fn res">纯 NaHCO₃</div><div class="fn res" style="font-size:11px">n=c·V₂</div></div>
+    </div>
+    <div class="fa">↓</div>
+    <div class="fbranch">
+      <div class="fcol"><div class="flbl">V₁&gt;V₂&gt;0</div><div class="fa">↓</div><div class="fn res">NaOH+Na₂CO₃</div><div class="fn res" style="font-size:10px">NaOH: c·(V₁−V₂)<br>Na₂CO₃: c·V₂</div></div>
+      <div class="fcol"><div class="flbl">V₂&gt;V₁&gt;0</div><div class="fa">↓</div><div class="fn res">Na₂CO₃+NaHCO₃</div><div class="fn res" style="font-size:10px">Na₂CO₃: c·V₁<br>NaHCO₃: c·(V₂−V₁)</div></div>
+    </div>
+  </div>
+  <div class="hl tip" style="margin-top:16px"><strong>记忆口诀：</strong>"V₁大V₂小，NaOH+碳酸钠；V₂大V₁小，碳酸钠+碳酸氢钠；V₁等于V₂，纯碳酸钠；有V₁无V₂，只有NaOH；无V₁有V₂，就是碳酸氢钠。"</div>
+</section>
+
+<!-- ===== §9 计算与报告 ===== -->
+<section class="sec" id="s9">
+  <div class="sec-hd"><span class="sec-num">§9</span><h2 class="sec-title">计算示例与实验报告</h2></div>
+
+  <h3>计算示例</h3>
+  <p style="font-size:13px;line-height:1.8"><strong>已知：</strong>c(HCl)=0.1000mol/L，称样1.5000g溶于250mL容量瓶，移取25.00mL进行双指示剂滴定。测得 V₁=18.50mL，V₂=6.20mL。<br><strong>判定：</strong>V₁&gt;V₂&gt;0 → <strong>NaOH + Na₂CO₃</strong></p>
+  <div class="rxn">n(NaOH)=0.1000×(18.50−6.20)×10⁻³=1.230×10⁻³ mol</div>
+  <div class="rxn">n(Na₂CO₃)=0.1000×6.20×10⁻³=6.20×10⁻⁴ mol</div>
+  <div class="rxn">m(NaOH)=1.230×10⁻³×40.00×(250/25)=0.4920g → w(NaOH)=32.80%</div>
+  <div class="rxn">m(Na₂CO₃)=6.20×10⁻⁴×106.0×(250/25)=0.6572g → w(Na₂CO₃)=43.81%</div>
+
+  <h3>实验报告模板</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>项目</th><th>第1次</th><th>第2次</th><th>第3次</th></tr></thead>
+    <tbody>
+      <tr><td>c(HCl)/(mol/L)</td><td></td><td></td><td></td></tr>
+      <tr><td>移液管体积/mL</td><td>25.00</td><td>25.00</td><td>25.00</td></tr>
+      <tr><td>滴定管初读数/mL</td><td>0.00</td><td></td><td></td></tr>
+      <tr><td>酚酞终点读数/mL</td><td></td><td></td><td></td></tr>
+      <tr><td><strong>V₁/mL</strong></td><td></td><td></td><td></td></tr>
+      <tr><td>甲基橙终点读数/mL</td><td></td><td></td><td></td></tr>
+      <tr><td><strong>V₂/mL</strong></td><td></td><td></td><td></td></tr>
+      <tr><td>V₁与V₂关系</td><td></td><td></td><td></td></tr>
+      <tr><td>混合碱组成</td><td></td><td></td><td></td></tr>
+      <tr><td>w(组分1)/%</td><td></td><td></td><td></td></tr>
+      <tr><td>w(组分2)/%</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="hl info"><strong>📊 要点：</strong>平行测定3次取<strong>平均值</strong> | 相对平均偏差应&lt;0.2% | 报告含：目的、原理、仪器试剂、步骤、数据处理、结果讨论、误差分析</div>
+</section>
+
+</main>
+<footer>双指示剂法测定混合碱 · 互动实验教学 &copy; 2026</footer>
+
+<script>
+/* ===== Nav Scroll Spy ===== */
+const secs=document.querySelectorAll('.sec,.hero'),navs=document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{
+  let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  navs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+/* ===== Tab Switchers ===== */
+document.querySelectorAll('.tabs').forEach(tg=>{
+  tg.addEventListener('click',e=>{
+    if(!e.target.classList.contains('tab'))return;
+    const tn=e.target.dataset.t,p=tg.parentElement;
+    tg.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===e.target));
+    p.querySelectorAll(':scope > .tc').forEach(c=>c.classList.toggle('on',c.id===tn));
+  });
+});
+
+/* ===== Step Toggles ===== */
+document.querySelectorAll('.step').forEach(s=>{
+  s.addEventListener('click',function(){
+    this.parentElement.querySelectorAll('.step').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+/* ===== Five Cases ===== */
+const caseData=[
+  {title:'情况一：纯 NaOH — 详细分析',body:`
+    <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<span style="color:var(--red)">红色</span>。滴至无色（酚酞变为无色，NaOH完全中和为NaCl，pH≈7），记录V₁。加甲基橙→<strong>黄色</strong>（pH≈7时甲基橙显黄色）。加<strong>半滴</strong>HCl试探→由于无碱性缓冲，半滴使pH骤降至4以下，<strong>即刻由黄变橙</strong>→确认V₂≈0（约0.02~0.04mL，视为误差范围内零值）。</p>
+    <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₁&gt;0，V₂=0</p>
+    <div class="rxn">n(NaOH)=c(HCl)×V₁×10⁻³ mol</div>
+    <div class="rxn">m(NaOH)=n×40.00×(V瓶/V移) g</div>
+    <p style="font-size:11px;color:var(--ink2)">若V₂/V₁&lt;0.01，视为纯NaOH。</p>
+  `},
+  {title:'情况二：纯 Na₂CO₃ — 详细分析',body:`
+    <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<span style="color:var(--red)">红色</span>。滴至无色（CO₃²⁻→HCO₃⁻），记录V₁。加甲基橙→黄色，继续滴定消耗<strong>基本相等</strong>的体积到橙色终点（HCO₃⁻→CO₂+H₂O），记录V₂。</p>
+    <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₁=V₂&gt;0</p>
+    <div class="rxn">n(Na₂CO₃)=c(HCl)×V₁×10⁻³=c(HCl)×V₂×10⁻³ mol</div>
+    <p style="font-size:11px;color:var(--ink2)">Na₂CO₃两质子分步中和，每步消耗等量HCl。</p>
+  `},
+  {title:'情况三：纯 NaHCO₃ — 详细分析',body:`
+    <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<strong>无色</strong>（NaHCO₃溶液pH≈8.3，处于酚酞变色范围内，呈无色或极浅粉色）。加1滴HCl试探→不变色→<strong>V₁=0</strong>。直接加甲基橙→黄色，用HCl滴至橙色→V₂。</p>
+    <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₁=0，V₂&gt;0</p>
+    <div class="rxn">n(NaHCO₃)=c(HCl)×V₂×10⁻³ mol</div>
+  `},
+  {title:'情况四：NaOH + Na₂CO₃ — 详细分析',body:`
+    <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<span style="color:var(--red)">深红色</span>（NaOH和Na₂CO₃均使酚酞变红）。滴至无色：NaOH完全中和+Na₂CO₃→NaHCO₃。记录V₁。加甲基橙→黄色，继续滴至橙色：NaHCO₃→CO₂。记录V₂。</p>
+    <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₁&gt;V₂&gt;0</p>
+    <p style="font-size:13px;line-height:1.8"><strong>关键：</strong>V₁中和了全部NaOH+Na₂CO₃第一步（到HCO₃⁻）。V₂仅中和Na₂CO₃第一步产生的HCO₃⁻。<strong>∴V₁−V₂对应NaOH，V₂对应Na₂CO₃。</strong></p>
+    <div class="rxn">n(NaOH)=c×(V₁−V₂)×10⁻³</div>
+    <div class="rxn">n(Na₂CO₃)=c×V₂×10⁻³</div>
+  `},
+  {title:'情况五：Na₂CO₃ + NaHCO₃ — 详细分析',body:`
+    <p style="font-size:13px;line-height:1.8"><strong>实验现象：</strong>加酚酞→<span style="color:var(--red)">红色</span>（仅Na₂CO₃）。滴至无色：Na₂CO₃→NaHCO₃，记录V₁。加甲基橙→黄色，继续滴至橙色：原有NaHCO₃+转化来的NaHCO₃→CO₂，记录V₂。</p>
+    <p style="font-size:13px;line-height:1.8"><strong>判定：</strong>V₂&gt;V₁&gt;0</p>
+    <p style="font-size:13px;line-height:1.8"><strong>关键：</strong>V₁仅中和Na₂CO₃第一步。V₂中和全部HCO₃⁻。∴V₁对应Na₂CO₃，V₂−V₁对应原有NaHCO₃。</p>
+    <div class="rxn">n(Na₂CO₃)=c×V₁×10⁻³</div>
+    <div class="rxn">n(NaHCO₃)=c×(V₂−V₁)×10⁻³</div>
+  `}
+];
+
+function pickCase(i){
+  document.querySelectorAll('.case').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  const p=document.getElementById('caseDetail');
+  p.classList.add('show');
+  document.getElementById('cdTitle').textContent=caseData[i].title;
+  document.getElementById('cdBody').innerHTML=caseData[i].body;
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ===== Simulator ===== */
+const endpoints={
+  'naoh':{v1:20,v2:0},
+  'na2co3':{v1:12.5,v2:12.5},
+  'nahco3':{v1:0,v2:22},
+  'naoh+na2co3':{v1:18.5,v2:6.2},
+  'na2co3+nahco3':{v1:6.2,v2:16.3}
+};
+
+let S={sample:'naoh+na2co3',phase:0,vol:0,v1:0,v2:0};
+// phase: 0=phenolphthalein, 1=methyl-orange, 2=done
+
+function simReset(){
+  S.sample=document.getElementById('sampleSel').value;
+  const ep=endpoints[S.sample];
+  S.phase=0;S.vol=0;S.v1=ep.v1;S.v2=ep.v2;
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('hint').innerHTML='💡 点击「➕ 1滴」开始滴定，观察锥形瓶颜色变化。';
+  document.getElementById('dropZone').innerHTML='';
+  updateUI();
+  updateFlask();
+}
+
+function add(amt){
+  if(S.phase===2)return;
+  let v=amt==='half'?.02:amt==='one'?.04:.5;
+  const need=S.phase===0?S.v1:S.v2;
+  const real=Math.min(v,need-S.vol);
+  if(real<=0&&S.vol>=need){
+    if(S.phase===0){
+      document.getElementById('hint').innerHTML='🎯 酚酞终点！红色恰好消失。点击「▶ 进入甲基橙段」。';
+      document.getElementById('btnNext').style.display='inline-block';
+    }else finish();
+    return;
+  }
+  S.vol+=real;
+  // drip animation
+  const dz=document.getElementById('dropZone'),d=document.createElement('div');
+  d.className='drop';dz.appendChild(d);setTimeout(()=>d.remove(),1100);
+  updateUI();updateFlask();
+}
+
+function updateUI(){
+  const need=S.phase===0?S.v1:S.v2;
+  const cap=50,used=S.phase===0?S.vol:S.v1+S.vol;
+  document.getElementById('burLiq').style.height=Math.max(0,100-(used/cap)*100)+'%';
+  document.getElementById('phase').textContent=S.phase===0?'阶段一：酚酞指示剂':'阶段二：甲基橙指示剂';
+
+  const ratio=need>0?S.vol/need:1;
+  let ind;
+  if(S.phase===0){
+    if(need===0)ind='指示剂：酚酞 | 颜色：<span style="color:#888">无色（V₁=0）</span>';
+    else if(ratio>=.99)ind='指示剂：酚酞 | 颜色：<span style="color:#888">无色 ✓ 终点</span>';
+    else if(ratio<.35)ind='指示剂：酚酞 | 颜色：<span style="color:#C84C5A">深红色</span>';
+    else if(ratio<.65)ind='指示剂：酚酞 | 颜色：<span style="color:#D4707A">红色</span>';
+    else if(ratio<.88)ind='指示剂：酚酞 | 颜色：<span style="color:#E0A0A8">浅红色</span>';
+    else ind='指示剂：酚酞 | 颜色：<span style="color:#EEB8C0">极浅粉色</span>';
+  }else{
+    if(need===0||ratio>=.99)ind='指示剂：甲基橙 | 颜色：<span style="color:#D4894A">橙色 ✓ 终点</span>';
+    else if(ratio<.55)ind='指示剂：甲基橙 | 颜色：<span style="color:#C9A85A">黄色</span>';
+    else if(ratio<.88)ind='指示剂：甲基橙 | 颜色：<span style="color:#D4A040">浅黄色</span>';
+    else ind='指示剂：甲基橙 | 颜色：<span style="color:#D4894A">接近橙色</span>';
+  }
+  document.getElementById('indicator').innerHTML=ind;
+
+  if(S.phase===0){
+    document.getElementById('v1').textContent=S.vol.toFixed(2);
+    document.getElementById('v2').textContent='0.00';
+    document.getElementById('vt').textContent=S.vol.toFixed(2);
+  }else{
+    document.getElementById('v1').textContent=S.v1.toFixed(2);
+    document.getElementById('v2').textContent=S.vol.toFixed(2);
+    document.getElementById('vt').textContent=(S.v1+S.vol).toFixed(2);
+  }
+}
+
+function updateFlask(){
+  const f=document.getElementById('flask');
+  const need=S.phase===0?S.v1:S.v2;
+  const r=need>0?Math.min(S.vol/need,1):1;
+
+  if(S.phase===0){
+    if(need===0||r>=.99)f.style.background='linear-gradient(180deg,rgba(242,240,235,.65),rgba(228,225,218,.75))';
+    else{const g1=Math.round(209+r*35),b1=Math.round(215+r*28);f.style.background=`linear-gradient(180deg,rgba(247,${g1},${b1},.6),rgba(232,${Math.round(180+r*52)},${Math.round(188+r*42)},.7))`;}
+  }else{
+    if(need===0||r>=.99)f.style.background='linear-gradient(180deg,rgba(212,137,74,.58),rgba(198,120,62,.68))';
+    else{const r1=Math.round(240-r*28),g1=Math.round(195-r*58),b1=Math.round(85-r*11);f.style.background=`linear-gradient(180deg,rgba(${r1},${g1},${b1},.52),rgba(${Math.round(225-r*27)},${Math.round(178-r*58)},${Math.round(70-r*8)},.62))`;}
+  }
+}
+
+function nextPhase(){
+  if(S.phase!==0)return;
+  S.phase=1;S.vol=0;
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('hint').innerHTML='🔶 已加入甲基橙指示剂（黄色）。继续滴定至橙色。';
+  document.getElementById('dropZone').innerHTML='';
+  updateUI();updateFlask();
+  if(S.v2===0){document.getElementById('hint').innerHTML='🎯 V₂=0！甲基橙加入后即为橙色，滴定结束。';finish();}
+}
+
+function finish(){
+  S.phase=2;
+  document.getElementById('hint').innerHTML='✅ 滴定完成！查看下方判定结果。';
+  document.getElementById('btnNext').style.display='none';
+  const r=document.getElementById('result');r.classList.add('show');
+  const v1=S.v1,v2=S.v2;let t='';
+  if(v1>0&&v2===0) t=`<strong>判定：纯 NaOH</strong><br>n(NaOH)=c×${v1.toFixed(2)}×10⁻³ mol`;
+  else if(v1>0&&v2>0&&Math.abs(v1-v2)<.12) t=`<strong>判定：纯 Na₂CO₃</strong><br>V₁=${v1.toFixed(2)}≈V₂=${v2.toFixed(2)}<br>n(Na₂CO₃)=c×${v1.toFixed(2)}×10⁻³ mol`;
+  else if(v1===0&&v2>0) t=`<strong>判定：纯 NaHCO₃</strong><br>n(NaHCO₃)=c×${v2.toFixed(2)}×10⁻³ mol`;
+  else if(v1>v2&&v2>0) t=`<strong>判定：NaOH + Na₂CO₃</strong><br>n(NaOH)=c×(${v1.toFixed(2)}−${v2.toFixed(2)})=c×${(v1-v2).toFixed(2)}×10⁻³<br>n(Na₂CO₃)=c×${v2.toFixed(2)}×10⁻³`;
+  else if(v2>v1&&v1>0) t=`<strong>判定：Na₂CO₃ + NaHCO₃</strong><br>n(Na₂CO₃)=c×${v1.toFixed(2)}×10⁻³<br>n(NaHCO₃)=c×(${v2.toFixed(2)}−${v1.toFixed(2)})=c×${(v2-v1).toFixed(2)}×10⁻³`;
+  document.getElementById('resultText').innerHTML=t;
+}
+
+document.getElementById('sampleSel').addEventListener('change',simReset);
+simReset();
+</script>
+</body>
+</html>
